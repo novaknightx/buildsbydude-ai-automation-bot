@@ -1,0 +1,137 @@
+{
+  "name": "buildsbydude | Night Shift Starter",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "bcfa20b7-e096-4c0e-9f46-da8cbb7ab51a",
+      "name": "Manual demo",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -440,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "command": "cd \"/home/YOUR_USER/buildsbydude-bot-starter\" && .venv/bin/python bot.py run --mode demo"
+      },
+      "id": "f054121b-d09d-4d7c-a388-83a6a4ec07ec",
+      "name": "Run demo",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        -120,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 0 0,1,2,3 * * *"
+            }
+          ]
+        }
+      },
+      "id": "260227f6-421d-486a-a8a3-4816cd7c51ba",
+      "name": "Nightly audit",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -440,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "command": "cd \"/home/YOUR_USER/buildsbydude-bot-starter\" && .venv/bin/python bot.py run"
+      },
+      "id": "7c846a46-2c94-4781-82b1-ba39b56837ec",
+      "name": "Run configured audit",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        -120,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 0 6 * * *"
+            }
+          ]
+        }
+      },
+      "id": "911b237d-c558-42fd-a8d2-5d0425317129",
+      "name": "Morning report",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -440,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "command": "cd \"/home/YOUR_USER/buildsbydude-bot-starter\" && .venv/bin/python bot.py report --send"
+      },
+      "id": "647fe858-03af-48d4-b8f4-b8b851c1010a",
+      "name": "Build and optionally send report",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        -120,
+        220
+      ]
+    }
+  ],
+  "connections": {
+    "Manual demo": {
+      "main": [
+        [
+          {
+            "node": "Run demo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nightly audit": {
+      "main": [
+        [
+          {
+            "node": "Run configured audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Morning report": {
+      "main": [
+        [
+          {
+            "node": "Build and optionally send report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata",
+    "executionTimeout": 2400
+  },
+  "pinData": {}
+}

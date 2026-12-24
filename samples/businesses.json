@@ -1,0 +1,5 @@
+[
+  {"id":"demo-1","name":"Example Studio (fictional)","website":"https://studio.example","issues":["MISSING_META_DESC","NO_DMARC"],"notes":["Illustrative fixture, not a real scan."]},
+  {"id":"demo-2","name":"Example Workshop (fictional)","website":"","issues":["NO_WEBSITE"],"notes":["Illustrative fixture, not a real scan."]},
+  {"id":"demo-3","name":"Example Designs (fictional)","website":"http://designs.example","issues":["NO_HTTPS","NOT_MOBILE_FRIENDLY","NO_SPF"],"notes":["Illustrative fixture, not a real scan."]}
+]
